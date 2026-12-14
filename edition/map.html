@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Does It Take to Believe in Spinoza’s God? · Assumption map</title>
+<style>/*CSS*/</style></head>
+<body>
+<main>
+<header><div><b class="brand">Ethica</b> <span class="eyebrow">Assumption map</span></div>
+<nav aria-label="Scope"><button data-scope="1">Part I</button><button data-scope="2">I–II</button><button data-scope="5">I–V</button></nav>
+<button id="reset">↺ Restore all</button></header>
+<p class="intro">Switch off a premise to see which arguments lose support. Select a number to trace a proposition. Presets replace your switches.</p>
+<div class="examples"><span>Try</span><button data-case="0">Leibniz’s objection</button><button data-case="1">The twins</button><button data-case="2">Empty world</button><button data-case="3">Islands</button><button data-case="4">A supplied premise</button></div>
+<section id="summary" aria-live="polite"></section>
+<div class="layout">
+<aside>
+<div class="row"><strong>Assumptions</strong><button id="clear" class="link">Off · 0</button></div>
+<input type="search" id="search" aria-label="Search all assumptions" placeholder="Find a premise…">
+<select id="filter" aria-label="Premise list"><option value="key">Key premises</option><option value="selected">Selected proposition</option><option value="off">Switched off</option><option value="all">All premises</option></select>
+<div id="list"></div>
+</aside>
+<div id="workspace">
+<div class="row tools"><select id="jump" aria-label="Select proposition"></select><label><input id="all" type="checkbox"> All links</label></div>
+<div id="parts" aria-label="Blocked by part"></div>
+<div id="map" aria-label="Proposition dependencies"></div>
+<div class="legend"><span class="ring">Selected</span><span class="solid">Inputs</span><span class="dotted">Users</span><span class="bad">× Blocked</span><span class="traced">Missing path</span></div>
+<section id="inspect" aria-live="polite"></section>
+</div>
+</div>
+<details id="method"><summary>How to read the graph</summary>
+<p>The counts beside the switches show how many primary routes require each premise, even when several overlap. Each number is one primary reading of a proposition. Arrows run from inputs to users. They pass through intermediate readings, which are named in the traces. Select “All links” to see the wider network. The graph follows the edition’s reading dependencies, not the Latin citations or Lean’s call graph.</p>
+<p>A red path shows one way a missing premise reaches the selection. A route needs its own premises and every inherited premise except those supplied at that step. This is calculated separately on each branch. At six uses of I.16 the Parts I–II audit needs only its coverage result. We preserve that distinction in all three views. A toggle applies to the exact same premise wherever it occurs. Different formulations remain separate.</p>
+<p>Blocked means that the recorded argument lacks a premise. Its conclusion might still be true. Available means that no required premise was switched off. It does not guarantee their joint consistency. Switching off a premise withholds it, leaving its negation undecided.</p>
+<p>Only I.5 and I.14 have a separate counting route tested here. Its assumptions must be granted independently. It never silently repairs downstream routes. Evidence notes describe the specific test in the I–II audit. The later parts include restricted analogies.</p>
+</details>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*JS*/</script></body></html>

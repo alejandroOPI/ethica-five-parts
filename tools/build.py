@@ -4,6 +4,7 @@ import json
 import re
 import subprocess
 
+from assumption_map import generate as write_assumption_map
 from premises import write_inventory
 from sources import ROOT, COUNTS, ROMAN
 
@@ -251,6 +252,7 @@ if __name__ == "__main__":
     proof_ledger(texts, readings)
     signatures, calls = verify(readings, texts)
     write_ledger(texts)
+    write_assumption_map()
     trials, reviews = write_inventory(texts, readings, signatures)
     data = json.dumps(dict(texts=texts, readings=readings, signatures=signatures, calls=calls, trials=trials, reviews=reviews),
                       ensure_ascii=False).replace("</", "<\\/")

@@ -24,7 +24,7 @@ def check_links(root):
 def check_edition(root):
     check_links(root)
     subprocess.run([sys.executable, "tools/test_premises.py"], cwd=root, check=True)
-    generated = ("Ethica.html", "PROOFS.md", "writing/parts-i-ii.md")
+    generated = ("Assumptions.html", "Ethica.html", "PROOFS.md", "writing/parts-i-ii.md")
     artifacts = {name: (root / name).read_bytes() for name in generated}
     subprocess.run([sys.executable, "tools/build.py"], cwd=root, check=True)
     subprocess.run([sys.executable, "tools/replicate.py"], cwd=root, check=True)
@@ -36,6 +36,7 @@ def check_edition(root):
     # Allow Playwright installed locally in the original checkout as well as NODE_PATH.
     modules = [str(ROOT / "node_modules"), os.environ.get("NODE_PATH")]
     env = dict(os.environ, NODE_PATH=os.pathsep.join(filter(None, modules)))
+    subprocess.run(["node", "tools/test-map.cjs"], cwd=root, env=env, check=True)
     subprocess.run(["node", "tools/test-explorer.cjs"], cwd=root, env=env, check=True)
     print("Clean build matched the staged explorer, ledger and premise inventory. Local Markdown links passed.")
 

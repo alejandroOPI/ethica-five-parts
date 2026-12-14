@@ -10,6 +10,10 @@ Then we asked a harder question. **How much of the argument had we supplied ours
 
 Lean will accept a conditional proof once you give it the missing premise. It will also accept two proofs whose premises could never hold in the same world. So we went back through Parts I and II, wrote down the assumptions and started removing them.
 
+**[Download the interactive assumption map](https://github.com/alejandroOPI/ethica-five-parts/raw/refs/heads/main/Assumptions.html)** and open the saved HTML file in a browser. It runs offline. Try *Leibniz’s objection* and switch from Part I (36 propositions) to I–II (85) or I–V (259). Select a proposition to trace a missing premise. Try *The twins* at I.5 and expand the counting argument to see the cost of another route.
+
+A blocked route has lost a premise. The proposition may still be true. The map follows the editorial readings and the I–II audit’s six narrower uses of I.16. It respects premises supplied within a proof. For example, switch off the occurrence assumed at I.7 and inspect I.11, which supplies a witness of its own. The [generator](tools/assumption_map.py) runs during the usual build. Run `python3 tools/assumption_map.py` to refresh just the map from the edition files.
+
 ## Keep two of the three
 
 Spinoza’s I.5 rules out distinct substances sharing even one attribute. Assume every substance has an attribute. [We proved](Ethica/Proofs/Principles.lean) that I.5 is equivalent in this setting to three commitments together. Each pair leaves a different possibility open.
