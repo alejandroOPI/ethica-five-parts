@@ -1,10 +1,44 @@
-# Ethica · Spinoza’s Ethics in Lean 4
+# What Does It Take to Believe in Spinoza’s God?
 
-**Experimental five-part edition 1.2 · 14 December 2026**
+*Ethica · Experimental five-part edition 1.3 · 14 December 2026*
 
-[Proposition ledger](PROOFS.md) · [Download the offline explorer](https://github.com/alejandroOPI/ethica-five-parts/releases/download/five-parts-v1.2/Ethica.html) · [Coverage and priority](PRIORITY.md) · [Parts I–II preprint](https://github.com/alejandroOPI/ethica-foundations)
+[Proposition ledger](PROOFS.md) · [Offline explorer](https://github.com/alejandroOPI/ethica-five-parts/releases/download/five-parts-v1.3/Ethica.html)
 
-What assumptions make an argument work? This edition pairs each of the 259 numbered propositions with its Latin text, an English translation and a Lean theorem for an explicit reading. The explorer offers 1,199 readings. Download the HTML file and open it locally. Try withholding a premise at I.5 and comparing the routes to I.18.
+We set out to formalize all five parts of Spinoza’s *Ethics*. [To our knowledge](PRIORITY.md), ours was the first public Lean edition to pair every one of its **259 numbered propositions** with a machine-checked theorem for an explicit reading.
+
+Then we asked a harder question. **How much of the argument had we supplied ourselves?**
+
+Lean will accept a conditional proof once you give it the missing premise. It will also accept two proofs whose premises could never hold in the same world. So we went back through Parts I and II, wrote down the assumptions and started removing them.
+
+## Keep two of the three
+
+Spinoza’s I.5 rules out distinct substances sharing even one attribute. Assume every substance has an attribute. [We proved](Ethica/Proofs/Principles.lean) that I.5 is equivalent in this setting to three commitments together. Each pair leaves a different possibility open.
+
+| Set aside just this commitment | What the other two allow |
+| --- | --- |
+| One shared attribute fixes the whole attribute list. | Two substances share *d* while differing over *c* and *f*. This is [Leibniz’s objection](https://monadica.org/t/3648-ad-ethicam-b-d-sp-leibniz-s). |
+| The attribute list fixes the modifications. | Twins have exactly the same attributes but different modifications. |
+| Attributes and modifications together distinguish substances. | Two substances agree on both lists and still count as two. |
+
+[Run all three counterexamples](examples/TwoOfThree.lean) after building the project.
+
+```sh
+lake env lean -DwarningAsError=true examples/TwoOfThree.lean
+```
+
+## What would I have to rule out?
+
+Even if I accept all three, every attribute could have its own separate bearer. No two would share an attribute. Why should they all belong to one substance? And why must that substance exist?
+
+The [eight countermodels for I.14](writing/assumptions.md#eight-independent-premises-of-i14) separate those questions. One has a unique candidate for divine substance, with every attribute, absent in every state. Another has a bearer present in just one of two states. In each example seven commitments survive. The eighth tells me exactly where I need an argument.
+
+**Can those commitments hold together?** [One model realizes all 36 primary readings of Part I](writing/part-i-consistency.md). Two worlds in that model agree on the order of production. A whole series of finite things acts on different days. Even after granting Spinoza his God, I still have to ask how much of Monday follows from him.
+
+We have no single model of all 85 readings of Parts I–II or all 259 across the five parts.
+
+## What the five parts cover
+
+Open the downloaded HTML locally to explore 1,199 readings alongside the Latin, the English translation and the Lean proofs. Try withholding a premise at I.5 and tracing what happens to I.18.
 
 | Part | Subject | Numbered propositions |
 | --- | --- | ---: |
@@ -36,14 +70,14 @@ Of these 174 targets, 41 use a Local Analogy, up from 17. Model layer and fideli
 
 [One model satisfies the 36 primary readings](writing/part-i-consistency.md). A series of finite modes acts on opposite dates in two worlds with the same production order. [The Lean certificate](Ethica/Proofs/JointPartOne.lean#L549) uses one frame, one production account and one law of action. Hypothetical antecedents remain conditional. For instance, I.2 considers distinct substances even though there is only one. The result covers the specified formal readings. It leaves open whether the Latin warrants their assumptions.
 
-The [original five-part release](https://github.com/alejandroOPI/ethica-five-parts/releases/tag/five-parts-v1.0) preserves the independent timestamp and original coverage claim. Edition 1.1 adds the consistency proof and checks without changing any primary target.
+The [original five-part release](https://github.com/alejandroOPI/ethica-five-parts/releases/tag/five-parts-v1.0) preserves the independent timestamp and original coverage claim. Edition 1.1 added the consistency proof and checks without changing any primary target.
 
 ## Verify the snapshot
 
 Install [Elan](https://github.com/leanprover/elan) and Python 3.9 or newer. The pinned Lean 4.36.0 project uses no external Lean packages.
 
 ```sh
-git clone --branch five-parts-v1.2 --depth 1 https://github.com/alejandroOPI/ethica-five-parts.git
+git clone --depth 1 https://github.com/alejandroOPI/ethica-five-parts.git
 cd ethica-five-parts
 python3 tools/build.py
 python3 tools/replicate.py
@@ -59,7 +93,7 @@ To reuse the library, copy [lean-toolchain](lean-toolchain) into a new project, 
 [[require]]
 name = "ethica"
 git = "https://github.com/alejandroOPI/ethica-five-parts.git"
-rev = "five-parts-v1.2"
+rev = "five-parts-v1.3"
 ```
 
 ### Model layers
