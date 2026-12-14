@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Maza"
     given-names: "Alejandro"
-version: "1.0"
+version: "1.1"
 date-released: 2026-12-13
 repository-code: "https://github.com/alejandroOPI/ethica-five-parts"
-url: "https://github.com/alejandroOPI/ethica-five-parts/releases/tag/five-parts-v1.0"
+url: "https://github.com/alejandroOPI/ethica-five-parts/releases/tag/five-parts-v1.1"

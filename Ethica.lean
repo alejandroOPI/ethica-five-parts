@@ -415,3 +415,4 @@ import Ethica.Proofs.SharedCommitments
 import Ethica.Proofs.CompositeActivity
 import Ethica.Proofs.AdequacyBridges
 import Ethica.Proofs.TextualLimits
+import Ethica.Proofs.JointPartOne

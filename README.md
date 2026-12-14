@@ -1,8 +1,8 @@
 # Ethica · Spinoza’s Ethics in Lean 4
 
-**Experimental five-part edition 1.0 · 13 December 2026**
+**Experimental five-part edition 1.1 · 13 December 2026**
 
-[Proposition ledger](PROOFS.md) · [Download the offline explorer](https://github.com/alejandroOPI/ethica-five-parts/releases/download/five-parts-v1.0/Ethica.html) · [Coverage and priority](PRIORITY.md) · [Parts I–II preprint](https://github.com/alejandroOPI/ethica-foundations)
+[Proposition ledger](PROOFS.md) · [Download the offline explorer](https://github.com/alejandroOPI/ethica-five-parts/releases/download/five-parts-v1.1/Ethica.html) · [Coverage and priority](PRIORITY.md) · [Parts I–II preprint](https://github.com/alejandroOPI/ethica-foundations)
 
 What assumptions make an argument work? This edition pairs each of the 259 numbered propositions with its Latin text, an English translation and a Lean theorem for an explicit reading. The explorer offers 1,199 readings. Download the HTML file and open it locally. Try withholding a premise at I.5 and comparing the routes to I.18.
 
@@ -16,12 +16,18 @@ What assumptions make an argument work? This edition pairs each of the 259 numbe
 
 **Limits.** The ledger classifies 10 primary arguments as derived within the stated reading and 249 as conditional on further assumptions. Both kinds can have hypotheses. Each theorem checks within its own context. Several are deliberately restricted analogies. The five parts have no demonstrated common model. Coverage excludes a separate theorem for every scholium, corollary, definition and alternative demonstration. The [joint example](writing/joint-model.md) and [premise inventory](writing/parts-i-ii.md) concern Parts I and II only.
 
+## Can all of Part I hold together?
+
+[One model satisfies the 36 primary readings](writing/part-i-consistency.md). A series of finite modes acts on opposite dates in two worlds with the same production order. [The Lean certificate](Ethica/Proofs/JointPartOne.lean#L549) uses one frame, one production account and one law of action. Hypothetical antecedents remain conditional. For instance, I.2 considers distinct substances even though there is only one. The result covers the specified formal readings. It leaves open whether the Latin warrants their assumptions.
+
+The [original five-part release](https://github.com/alejandroOPI/ethica-five-parts/releases/tag/five-parts-v1.0) preserves the independent timestamp and original coverage claim. Edition 1.1 adds the consistency proof and checks without changing any primary target.
+
 ## Verify the snapshot
 
 Install [Elan](https://github.com/leanprover/elan) and Python 3.9 or newer. The pinned Lean 4.36.0 project uses no external Lean packages.
 
 ```sh
-git clone --branch five-parts-v1.0 --depth 1 https://github.com/alejandroOPI/ethica-five-parts.git
+git clone --branch five-parts-v1.1 --depth 1 https://github.com/alejandroOPI/ethica-five-parts.git
 cd ethica-five-parts
 python3 tools/build.py
 python3 tools/replicate.py
@@ -37,7 +43,7 @@ To reuse the library, copy [lean-toolchain](lean-toolchain) into a new project, 
 [[require]]
 name = "ethica"
 git = "https://github.com/alejandroOPI/ethica-five-parts.git"
-rev = "five-parts-v1.0"
+rev = "five-parts-v1.1"
 ```
 
 ### Model layers
