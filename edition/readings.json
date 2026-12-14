@@ -17191,7 +17191,7 @@
   {
     "id": "3.59",
     "title": "Can a negative answer be an action?",
-    "note": "Two ways of lacking an exercise leave a contributing input unsettled. Under III.1 the negative answer is passive even when known. A finer report can make the same answer active during the same loss.",
+    "note": "Indistinguishable failures exclude an active negative answer on one exercise. Without that premise the general exclusion fails. ActiveLimitTests.Clear.unsettledPremise gives a lost thought and an active refusal during a net decline. The equivalence requires weakening the input condition to use and assuming that absence is settled.",
     "inputs": [
       "3.1",
       "3.56h",
@@ -22658,14 +22658,14 @@
   {
     "id": "5.5",
     "title": "Simple conception",
-    "note": "Compare an unqualified image with one that shows the determinants of the act. The measured loss is strict exactly when another cause displaces the agent on some part. Doubt can remove further support.",
+    "note": "With fixed portions of equal positive force, simple conception gives at least as much support as necessary conception. Strict loss requires complete displacement on some portion. Overlap can tie. The arbitrary certainty filter can reduce support further. IV.11 does not derive this filter for possibility or contingency.",
     "inputs": [
       "3.49a",
       "4.11r"
     ],
     "assumptions": [
       "The list covers every part of the feeling and gives each occurrence the same positive force",
-      "Doubt acts by removing support from retained parts"
+      "An independently chosen certainty filter removes support from some retained parts"
     ],
     "results": [
       "Ethica.Proofs.V.filterForce",

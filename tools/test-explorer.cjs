@@ -18,7 +18,21 @@ async function check(page) {
     ["Unified Core","Epistemic/Signal Model","Local Analogy"].includes(layer)));
   for (const name of ["II.1","II.1 (names)","II.1 (common)","II.1 (rules)","II.1 (growth)","II.1 (regress)","II.2","II.2 (names)","I.36","I.36 (routes)","I.36 (deletion)","I.36 (reductions)","I.35","I.35 (ability)","I.35 (histories)","I.35 (concept)","I.35 (exercise)","I.35 (closure)","I.35 (range)","I.34","I.34 (effects)","I.34 (source)","I.34 (loop)","I.34 (profiles)","I.34 (action)","I.33","I.33 (total)","I.33 (complete)","I.33 (source)","I.33 (dates)","I.33 (suppliers)","I.33 (gap)","I.32 (event)","I.32 (exercise)","I.32 (suppliers)","I.32 (eternal)","I.32 (histories)","I.31 (requirement)","I.31 (bearer)","I.30 (direct)","I.30 (natures)","I.30 (names)","I.29","I.29 (total)","I.29 (lives)","I.29 (dates)","I.29 (boundary)","I.29 (comparisons)","I.28","I.28 (origins)","I.27 (silence)","I.27","I.27 (complete cause)","I.27 (sharpness)","I.26","I.26 (event)","I.26 (suppliers)","I.27 (alternatives)","I.25","I.25 (generation)","I.25 (demonstration)","V.21","V.22","V.22 (prescription)","V.23 (constituents)","V.23 (source)","V.23 (absence)","V.23 (lives)","V.34","I.14","I.29 (selection)","IV.4 (supplier)","II.31 (two dates)","III.6","III.6 (challenge)","III.7","III.7 (constitution)","III.7 (parts)","V.23","II.10 (reciprocal)","II.49 (answer)","II.49 (unique)","II.30 (past)"]) assert.equal(layers[name], "Unified Core", name);
   for (const name of ["I.32","I.31","I.31 (contrast)","I.32 (operation)","II.1 (acts)","I.30","I.30 (growth)","I.30 (finite)","V.21 (report)","V.34 (report)","I.25 (response)","II.34","II.34 (judgment)","II.34 (scale)","II.34 (tests)","II.35","II.35 (judgment)","II.35 (correction)","II.36","II.36 (total)","II.36 (self)","II.36 (two perceptions)","II.30 (one date)","II.30 (calendars)","II.31 (comparison)","II.31 (same rule)","II.30 (access)","II.31 (explanation)","II.30 (sources)","II.30 (joint inputs)","II.31 (contributors)","IV.4 (joint report)","III.59 (mental replay)","III.59 (trace)","III.59 (failures)","III.59 (interventions)","IV.34","V.24","V.24 (exercise)","V.42"]) assert.equal(layers[name], "Epistemic/Signal Model", name);
-  for (const name of ["V.22 (comparison)","V.23 (comparison)","III.6 (exchange)","III.48","IV.44","IV.45 (mixed)","IV.46 (choice)","IV.46 (balance)","V.2"])
+  const auditRows = await page.evaluate(() => texts.map(t => t.audit));
+  assert.equal(auditRows.length, 259);
+  assert.ok(auditRows.slice(0, 85).every(a => !a.verdict));
+  const later = auditRows.slice(85);
+  for (const [verdict, count] of Object.entries({
+    "Faithful": 2, "Faithful given named assumptions": 83,
+    "Weaker than the text": 65, "Different claim": 4, "Stand-in": 20
+  })) assert.equal(later.filter(a => a.verdict === verdict).length, count, verdict);
+  assert.equal(later.filter(a => a.layer === "Local Analogy").length, 41);
+  assert.equal(later.filter(a => a.equivalence === "Equivalent").length, 31);
+  assert.equal(later[58].equivalence, "Qualified");
+  assert.equal(later[59 + 67].equivalence, "Second clause");
+  for (const name of ["III.21","III.22","III.23","III.24","III.31","III.38","III.44","III.54",
+    "IV.7","IV.30","IV.31","IV.43","IV.51","IV.52","IV.54","IV.61","IV.62","IV.66","IV.67","IV.73",
+    "V.6","V.28","V.38","V.41","V.22 (comparison)","V.23 (comparison)","III.6 (exchange)","III.48","IV.44","IV.45 (mixed)","IV.46 (choice)","IV.46 (balance)","V.2"])
     assert.equal(layers[name], "Local Analogy", name);
   await page.click("#audit summary");
   assert.match(await page.textContent("#audit"), /Ethica.Proofs.I.p14/);

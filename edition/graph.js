@@ -380,6 +380,17 @@ function render() {
   report.replaceChildren(make("strong", label(row.id) + " · " + audit.layer),
     make("p", cost + ". Records count once. Their fields can impose additional conditions."),
     make("p", audit.note));
+  if (audit.verdict) {
+    report.prepend(make("p", "Textual verdict for " + label(row.id) + " · " + audit.verdict));
+    if (audit.equivalence !== "—") {
+      const detail = audit.equivalence === "Qualified"
+        ? "With settled absence and the weaker input condition, the premise amounts to denying activity."
+        : audit.equivalence === "Second clause"
+          ? "Only the second clause is equivalent to the contrast premise."
+          : "An added premise or combination of premises is equivalent to the conclusion under the other assumptions.";
+      report.append(make("p", "Premise equivalence · " + detail));
+    }
+  }
   if (audit.groundSources.length > 1) {
     const detail = row.id === "4.34"
       ? "Participants identifies the audience frames with the shared action frame."

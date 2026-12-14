@@ -1,8 +1,8 @@
 # Ethica · Spinoza’s Ethics in Lean 4
 
-**Experimental five-part edition 1.1 · 13 December 2026**
+**Experimental five-part edition 1.2 · 14 December 2026**
 
-[Proposition ledger](PROOFS.md) · [Download the offline explorer](https://github.com/alejandroOPI/ethica-five-parts/releases/download/five-parts-v1.1/Ethica.html) · [Coverage and priority](PRIORITY.md) · [Parts I–II preprint](https://github.com/alejandroOPI/ethica-foundations)
+[Proposition ledger](PROOFS.md) · [Download the offline explorer](https://github.com/alejandroOPI/ethica-five-parts/releases/download/five-parts-v1.2/Ethica.html) · [Coverage and priority](PRIORITY.md) · [Parts I–II preprint](https://github.com/alejandroOPI/ethica-foundations)
 
 What assumptions make an argument work? This edition pairs each of the 259 numbered propositions with its Latin text, an English translation and a Lean theorem for an explicit reading. The explorer offers 1,199 readings. Download the HTML file and open it locally. Try withholding a premise at I.5 and comparing the routes to I.18.
 
@@ -16,6 +16,22 @@ What assumptions make an argument work? This edition pairs each of the 259 numbe
 
 **Limits.** The ledger classifies 10 primary arguments as derived within the stated reading and 249 as conditional on further assumptions. Both kinds can have hypotheses. Each theorem checks within its own context. Several are deliberately restricted analogies. The five parts have no demonstrated common model. Coverage excludes a separate theorem for every scholium, corollary, definition and alternative demonstration. The [joint example](writing/joint-model.md) and [premise inventory](writing/parts-i-ii.md) concern Parts I and II only.
 
+## How closely do Parts III–V follow the text?
+
+Claude Fable 5.2 compared each of the 174 primary statements with Spinoza’s Latin, including the cited argument and the conditions of the Lean theorem. The [ledger](PROOFS.md) and explorer now show that assessment alongside proof status. The [review data](edition/fidelity.tsv) apply to the primary statements only. These are AI-assisted editorial judgments. Lean checks the formal proofs.
+
+| Verdict | III | IV | V | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Faithful | 0 | 1 | 1 | 2 |
+| Faithful given named assumptions | 35 | 23 | 25 | 83 |
+| Weaker than the text | 23 | 33 | 9 | 65 |
+| Different claim | 1 | 2 | 1 | 4 |
+| Stand-in | 0 | 14 | 6 | 20 |
+
+The review flagged 33 cases where an added premise or combination of premises carries the conclusion under the remaining assumptions. Two need qualification. At III.59 the equivalence uses a weakened input condition and settled absence. At IV.68 it concerns only the second clause. These flags report the separate review. The distribution’s checks verify the ledger and the underlying targets. They do not replay all 33 equivalence arguments.
+
+Of these 174 targets, 41 use a Local Analogy, up from 17. Model layer and fidelity can differ. V.2 captures its claim through a local subtraction. At IV.50 the primary inequality counts extra pain, while the companion reading also considers aid. At III.59 the [counterexample](Ethica/Proofs/ActiveLimitTests.lean) shows why a general exclusion of active sadness fails in this model.
+
 ## Can all of Part I hold together?
 
 [One model satisfies the 36 primary readings](writing/part-i-consistency.md). A series of finite modes acts on opposite dates in two worlds with the same production order. [The Lean certificate](Ethica/Proofs/JointPartOne.lean#L549) uses one frame, one production account and one law of action. Hypothetical antecedents remain conditional. For instance, I.2 considers distinct substances even though there is only one. The result covers the specified formal readings. It leaves open whether the Latin warrants their assumptions.
@@ -27,7 +43,7 @@ The [original five-part release](https://github.com/alejandroOPI/ethica-five-par
 Install [Elan](https://github.com/leanprover/elan) and Python 3.9 or newer. The pinned Lean 4.36.0 project uses no external Lean packages.
 
 ```sh
-git clone --branch five-parts-v1.1 --depth 1 https://github.com/alejandroOPI/ethica-five-parts.git
+git clone --branch five-parts-v1.2 --depth 1 https://github.com/alejandroOPI/ethica-five-parts.git
 cd ethica-five-parts
 python3 tools/build.py
 python3 tools/replicate.py
@@ -43,7 +59,7 @@ To reuse the library, copy [lean-toolchain](lean-toolchain) into a new project, 
 [[require]]
 name = "ethica"
 git = "https://github.com/alejandroOPI/ethica-five-parts.git"
-rev = "five-parts-v1.1"
+rev = "five-parts-v1.2"
 ```
 
 ### Model layers
@@ -70,4 +86,4 @@ The alternative [causal reading by pauljv07](https://github.com/pauljv07/Ethics-
 
 Project code, Lean proofs, scripts, templates and styles use the [MIT License](LICENSE). Keep the license and the [upstream notice](Ethica/PartI/Nakamura/LICENSE) with copies or substantial portions. Original prose and editorial data use [CC BY 4.0](LICENSE-DOCS). Credit the project and authors, link to the source and [license](https://creativecommons.org/licenses/by/4.0/), retain notices and mark changes. Mixed files such as the explorer retain these terms by component. Public-domain texts, third-party quotations and embedded fonts retain their respective status or terms.
 
-Alejandro Maza directed the project. GPT-6.3 Astra assisted with the reconstruction, code, proofs and writing. Claude Fable 5.2 independently checked the I–II targets against the Latin. Both are AI systems. Cite this software using [CITATION.cff](CITATION.cff).
+Alejandro Maza directed the project. GPT-6.3 Astra assisted with the reconstruction, code, proofs and writing. Gemini 4 Neon conducted the first audit of Parts I–II. Claude Fable 5.2 subsequently compared the primary targets across all five parts with the Latin. Astra, Neon and Fable are AI systems. Cite this software using [CITATION.cff](CITATION.cff).
