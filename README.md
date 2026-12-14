@@ -1,0 +1,67 @@
+# Ethica · Spinoza’s Ethics in Lean 4
+
+**Experimental five-part edition 1.0 · 13 December 2026**
+
+[Proposition ledger](PROOFS.md) · [Download the offline explorer](https://github.com/alejandroOPI/ethica-five-parts/releases/download/five-parts-v1.0/Ethica.html) · [Coverage and priority](PRIORITY.md) · [Parts I–II preprint](https://github.com/alejandroOPI/ethica-foundations)
+
+What assumptions make an argument work? This edition pairs each of the 259 numbered propositions with its Latin text, an English translation and a Lean theorem for an explicit reading. The explorer offers 1,199 readings. Download the HTML file and open it locally. Try withholding a premise at I.5 and comparing the routes to I.18.
+
+| Part | Subject | Numbered propositions |
+| --- | --- | ---: |
+| I | God | 36 |
+| II | The nature and origin of the mind | 49 |
+| III | The origin and nature of the affects | 59 |
+| IV | Human bondage | 73 |
+| V | The power of the intellect | 42 |
+
+**Limits.** The ledger classifies 10 primary arguments as derived within the stated reading and 249 as conditional on further assumptions. Both kinds can have hypotheses. Each theorem checks within its own context. Several are deliberately restricted analogies. The five parts have no demonstrated common model. Coverage excludes a separate theorem for every scholium, corollary, definition and alternative demonstration. The [joint example](writing/joint-model.md) and [premise inventory](writing/parts-i-ii.md) concern Parts I and II only.
+
+## Verify the snapshot
+
+Install [Elan](https://github.com/leanprover/elan) and Python 3.9 or newer. The pinned Lean 4.36.0 project uses no external Lean packages.
+
+```sh
+git clone --branch five-parts-v1.0 --depth 1 https://github.com/alejandroOPI/ethica-five-parts.git
+cd ethica-five-parts
+python3 tools/build.py
+python3 tools/replicate.py
+lake env lean -DwarningAsError=true examples/Extension.lean
+git diff --exit-code
+```
+
+The first command after checkout runs Lake and regenerates the edition. The second checks all 259 primary entries against the ledger, queries Lean for their names and checks the detailed I–II audit. The allowed logical dependencies are propositional extensionality, quotient soundness and classical choice. See [how to contribute](CONTRIBUTING.md) for the clean rebuild, browser tests and dependencies.
+
+To reuse the library, copy [lean-toolchain](lean-toolchain) into a new project, add this dependency to its `lakefile.toml`, then run `lake update` and `lake build Ethica`. Start your own file with `import Ethica`. This package and the smaller I–II distribution share a module namespace. Choose one per project.
+
+```toml
+[[require]]
+name = "ethica"
+git = "https://github.com/alejandroOPI/ethica-five-parts.git"
+rev = "five-parts-v1.0"
+```
+
+### Model layers
+
+Every reading has an editorial [model layer](edition/layers.tsv). The ledger lists the primary one. The explorer labels the selected reading and keeps the primary audit separate. Status and layer answer different questions. A valid theorem in any layer can depend on additional assumptions.
+
+| Model Layer | What carries the inference |
+| --- | --- |
+| Unified Core | Substances, modes, bodily events or causal histories in the shared Frame. Examples include I.14, III.4–7 and V.22–23. |
+| Epistemic/Signal Model | What an observer, judgment, or partition of histories can distinguish. V.42 relies on refinement even though it also uses the ontology. |
+| Local Analogy | A separate calculation about a restricted proxy. Examples include context subtraction at III.48 and V.2 and the finite schedule at IV.44. |
+
+For a mixed proof we label the model doing the decisive work. Having a frame parameter alone cannot qualify a slot count as ontology. The arithmetic arguments in [Reconciliation](Ethica/Proofs/Reconciliation.lean) appear under IV.45 (mixed) and IV.46 (choice) and (reception). Their current primary targets use the observer’s evidence in [HarmfulHatred](Ethica/Proofs/HarmfulHatred.lean) and [GenerousReply](Ethica/Proofs/GenerousReply.lean). The [signature audit](writing/assumptions.md) counts explicit arguments separately from the propositions they require and opens the new evidence records field by field.
+
+### Sources and reuse
+
+We use Yuki Nakamura’s [Part I definitions](Ethica/PartI/Nakamura/Definitions.lean) verbatim from [revision 6d4c046](https://github.com/Nakammura/spinoza-ethica-lean/blob/6d4c0461265e50a3bbedb640fe60d9ad292b50a7/Ethica/Pars1/Definitions.lean), with the [original MIT license](Ethica/PartI/Nakamura/LICENSE). This file covers definitions 1–8 at varying levels of detail. For instance, its definition of God requires at least one attribute where the text calls for infinitely many. Our I.7 proof uses only definitions 1 and 3. We leave out the upstream axiom bundle because [A13](https://github.com/Nakammura/spinoza-ethica-lean/blob/6d4c0461265e50a3bbedb640fe60d9ad292b50a7/Ethica/Pars1/Axioms.lean#L224-L233) assumes the conclusion we want to investigate.
+
+The public-domain Latin and R. H. M. Elwes translation come from the [same revision’s text collection](https://github.com/Nakammura/spinoza-ethica-lean/tree/6d4c0461265e50a3bbedb640fe60d9ad292b50a7/texts). [The importer](tools/sources.py) checks numbering in both languages, normalizes whitespace, removes translation markup and extracts references. Run `python3 tools/sources.py` with curl and network access to regenerate [the text index](edition/texts.json). Rebuilding the explorer uses that local index and [the editorial readings](edition/readings.json).
+
+The alternative [causal reading by pauljv07](https://github.com/pauljv07/Ethics-spinoza-in-lean/blob/9359fd83dfc5f90a301308a1408f79dfcc4e55e1/Ethica.lean#L192-L194) motivates our comparison. That [derivation](https://github.com/pauljv07/Ethics-spinoza-in-lean/blob/9359fd83dfc5f90a301308a1408f79dfcc4e55e1/Ethica.lean#L354-L365) assigns a cause to every thing. Our proof needs that premise only for substances.
+
+## Reuse and attribution
+
+Project code, Lean proofs, scripts, templates and styles use the [MIT License](LICENSE). Keep the license and the [upstream notice](Ethica/PartI/Nakamura/LICENSE) with copies or substantial portions. Original prose and editorial data use [CC BY 4.0](LICENSE-DOCS). Credit the project and authors, link to the source and [license](https://creativecommons.org/licenses/by/4.0/), retain notices and mark changes. Mixed files such as the explorer retain these terms by component. Public-domain texts, third-party quotations and embedded fonts retain their respective status or terms.
+
+Alejandro Maza directed the project. GPT-6.3 Astra assisted with the reconstruction, code, proofs and writing. Claude Fable 5.2 independently checked the I–II targets against the Latin. Both are AI systems. Cite this software using [CITATION.cff](CITATION.cff).

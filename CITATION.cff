@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the edition and the version or commit you used. See README for AI contributions."
+title: "Ethica: An experimental Lean 4 reconstruction of Spinoza’s Ethics, Parts I–V"
+type: software
+authors:
+  - family-names: "Maza"
+    given-names: "Alejandro"
+version: "1.0"
+date-released: 2026-12-13
+repository-code: "https://github.com/alejandroOPI/ethica-five-parts"
+url: "https://github.com/alejandroOPI/ethica-five-parts/releases/tag/five-parts-v1.0"
